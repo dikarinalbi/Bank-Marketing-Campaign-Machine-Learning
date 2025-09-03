@@ -81,17 +81,22 @@ After extensive experiments with baselines and resampling, the production approa
 
 - SHAP: we used SHAP TreeExplainer for local and global explanations — produced summary plots and dependence plots for the most important features (poutcome, month, contact, previous_contacted, macro bins). These are included under /reports/figures/shap.
 
-## Dashboarding & Presentation
-Two Tableau dashboards recommended:
-1. **Campaign Simulation** — uses test set: KPIs, profit curve, top-N export.
-2. **Customer Profiling & Past Campaigns** — uses full dataset: EDA charts, seasonality, job/age segmentation, previous campaign KPIs.
-
 ---
 
 ## Limitations & Future Work
-- Data is historical (2008–2010) — retrain on recent data.
-- No monetary capacity features — cannot predict deposit amount yet.
-- Bias/fairness checks needed before deployment.
+- Data age & distribution shift: dataset is historical (2008–2010). Real-world deployment requires retraining on recent data and monitoring for drift.
+
+- Missing financial capacity features: to maximize value (money), we need per-customer monetary features (balance, income, assets). Current work optimizes for probability of deposit, not deposit size.
+
+- Ethical & bias checks: segment-based targeting must be audited for fairness and regulatory compliance (do not discriminate).
+
+- Improvements: combine a deposit-amount model (regression or value prediction) with probability to score by expected value (probability × expected deposit). Add more behavioral signals (digital engagement, transactions).
+
+## Final notes for hiring managers / reviewers
+
+- What to look for in this repo: clear separation of EDA → Data Cleaning → Modeling → Business Simulation; reproducible pipelines; threshold & cost-aware decision-making; model interpretability (SHAP); deployable output (Top-N export) and actionable playbook recommended for the CMO.
+
+- Why this is business-relevant: the model directly ties to dollars — expected profit per call and optimal call volume — and provides a concrete operational playbook (call lists, month-level scheduling, agent coaching signals).
 
 ---
 
